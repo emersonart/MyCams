@@ -1,0 +1,55 @@
+name: 🐛 Bug Report / Relato de Bug
+description: Report a problem or unexpected behavior in MyCams / Relate um bug ou comportamento inesperado
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve **MyCams**! Please fill in as much detail as possible (EN or PT-BR).
+        **Never paste real passwords, `.env` keys, `APP_SECRET`, or public tunnel domains with tokens.**
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Component / Componente Afetado
+      options:
+        - Backend (Go / API / Drivers)
+        - Frontend (React PWA)
+        - Mobile (Flutter Android / iOS)
+        - Docker / Cloudflare Tunnel / Edge Agent
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug / Descreva o bug
+      placeholder: What happened vs. what you expected to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce / Passos para Reproduzir
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. See error
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment / Ambiente
+      placeholder: |
+        - OS / Host (e.g. ZimaOS, Ubuntu 24.04, Docker Desktop):
+        - Camera / NVR model & firmware (if applicable):
+        - Browser or Mobile OS (e.g. Chrome 131, Android 14):
+        - MyCams version / commit:
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted Logs / Logs (sem senhas!)
+      render: shell

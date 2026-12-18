@@ -1,0 +1,23 @@
+name: ✨ Feature Request / Sugestão de Melhoria
+description: Suggest a new capability or UX improvement / Sugira uma nova funcionalidade
+title: "[Feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Use Case / Problema ou Caso de Uso
+      placeholder: Explain what problem this solves in your setup.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution / Solução Proposta
+      placeholder: How should it work from a user or operator perspective?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered / Alternativas Consideradas

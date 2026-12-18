@@ -1,0 +1,29 @@
+name: 📷 Camera / NVR Support Request
+description: Request or report compatibility for a specific IP camera or NVR model
+title: "[Camera]: "
+labels: ["hardware-support"]
+body:
+  - type: input
+    id: brand_model
+    attributes:
+      label: Brand & Model / Marca e Modelo
+      placeholder: "e.g. iCSee Dual Lens A8 / Intelbras iM5 SC / Yoosee YYP2P"
+    validations:
+      required: true
+  - type: checkboxes
+    id: protocols
+    attributes:
+      label: Supported Protocols / Protocolos Suportados
+      options:
+        - label: DVRIP / NetIP (TCP 34567)
+        - label: ONVIF (HTTP/SOAP + WS-Discovery)
+        - label: RTSP (TCP 554)
+        - label: Tuya / Smart Life Cloud
+        - label: Unknown / Need help identifying
+  - type: textarea
+    id: details
+    attributes:
+      label: Behavior & Findings / Comportamento Observado
+      description: Did video stream work? Did PTZ/Presets work? Any codec notes (H.264 vs H.265)?
+    validations:
+      required: true

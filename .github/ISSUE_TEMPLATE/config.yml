@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 Security Vulnerability / Falha de Segurança
+    url: https://github.com/emersonart/MyCams/security/advisories/new
+    about: Please report security issues privately instead of opening a public issue.
+  - name: 📖 Contributing & PR Guide
+    url: https://github.com/emersonart/MyCams/blob/main/CONTRIBUTING.md
+    about: Read our Gitflow workflow and PR instructions before starting a larger change.
