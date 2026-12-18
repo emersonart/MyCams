@@ -1,0 +1,11 @@
+# Referência para execução manual do go2rtc.
+# No docker-compose.yml, o go2rtc usa -config /tmp/go2rtc.yaml (tmpfs em RAM)
+# e recebe todas as câmeras dinamicamente do backend MyCams no startup.
+api:
+  listen: ":1984"
+
+rtsp:
+  listen: ":8554"
+
+webrtc:
+  listen: ":8555"

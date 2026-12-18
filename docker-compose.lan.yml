@@ -1,0 +1,24 @@
+# Override opcional para Linux / ZimaOS:
+# Habilita broadcast UDP nativo (DVRIP 34569 / ONVIF WS-Discovery 3702) direto na LAN,
+# mantendo PostgreSQL e go2rtc restritos a 127.0.0.1.
+#
+# Uso:
+#   docker compose -f docker-compose.yml -f docker-compose.lan.yml up -d --build
+
+services:
+  postgres:
+    ports:
+      - "127.0.0.1:5432:5432"
+
+  go2rtc:
+    ports:
+      - "127.0.0.1:1984:1984"
+
+  mycams:
+    network_mode: host
+    networks: !reset []
+    ports: !reset []
+    environment:
+      PORT: "${MYCAMS_PORT:-8080}"
+      DATABASE_URL: "postgres://${POSTGRES_USER:-mycams}:${POSTGRES_PASSWORD}@127.0.0.1:5432/${POSTGRES_DB:-mycams}?sslmode=disable"
+      GO2RTC_URL: "http://127.0.0.1:1984"

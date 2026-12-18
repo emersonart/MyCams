@@ -1,0 +1,19 @@
+# MyCams Edge Agent — Ponte ultraleve para residências remotas (ex.: Casa da Mãe)
+# Permite acessar câmeras iCSee / DVRIP / RTSP remotas sem VPN e sem propaganda do app oficial.
+# Requer apenas um mini dispositivo Linux na casa remota (Raspberry Pi Zero 2W, Orange Pi ou TV Box Armbian).
+
+services:
+  go2rtc:
+    image: alexxit/go2rtc:latest
+    container_name: mycams-edge-go2rtc
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./go2rtc.yaml:/config/go2rtc.yaml:ro
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: mycams-edge-tunnel
+    restart: unless-stopped
+    network_mode: host
+    command: tunnel --no-autoupdate run --token ${EDGE_TUNNEL_TOKEN:?Defina EDGE_TUNNEL_TOKEN no .env}

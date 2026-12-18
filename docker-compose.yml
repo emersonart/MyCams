@@ -1,0 +1,63 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: mycams-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-mycams}
+      POSTGRES_USER: ${POSTGRES_USER:-mycams}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no .env}
+      TZ: ${TZ:-America/Sao_Paulo}
+    volumes:
+      - mycams_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-mycams} -d ${POSTGRES_DB:-mycams}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - mycams-net
+
+  go2rtc:
+    image: alexxit/go2rtc:latest
+    container_name: mycams-go2rtc
+    restart: unless-stopped
+    command: ["go2rtc", "-config", "/tmp/go2rtc.yaml"]
+    tmpfs:
+      - /tmp
+    environment:
+      TZ: ${TZ:-America/Sao_Paulo}
+    networks:
+      - mycams-net
+
+  mycams:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: mycams-app
+    restart: unless-stopped
+    ports:
+      - "${MYCAMS_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      go2rtc:
+        condition: service_started
+    environment:
+      PORT: "8080"
+      DATABASE_URL: "postgres://${POSTGRES_USER:-mycams}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-mycams}?sslmode=disable"
+      GO2RTC_URL: ${GO2RTC_URL:-http://go2rtc:1984}
+      APP_SECRET: ${APP_SECRET:?Defina APP_SECRET no .env}
+      COOKIE_SECURE: ${COOKIE_SECURE:-auto}
+      STATIC_DIR: /app/web
+      LAN_SUBNET: ${LAN_SUBNET:-}
+      TZ: ${TZ:-America/Sao_Paulo}
+    networks:
+      - mycams-net
+
+volumes:
+  mycams_pgdata:
+
+networks:
+  mycams-net:
+    driver: bridge
